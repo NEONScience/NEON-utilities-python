@@ -5,7 +5,10 @@ from .aop_download import (
     list_available_dates,
     get_aop_tile_extents,
 )
-from .tabular_download import zips_by_product
+from .tabular_download import (
+    zips_by_product,
+    query_files,
+)
 from .get_issue_log import get_issue_log
 from .read_table_neon import read_table_neon
 from .helper_mods.api_helpers import token_date

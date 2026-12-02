@@ -18,7 +18,7 @@ from . import __resources__
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 
 
-def query_files(
+def query_files_for_zip(
     lst,
     dpid,
     site="all",
@@ -505,7 +505,7 @@ def zips_by_product(
 
     # use query endpoint if cloud mode selected
     if cloud_mode:
-        fls = query_files(
+        fls = query_files_for_zip(
             lst=avail,
             dpid=dpid,
             site=siter,
@@ -672,3 +672,57 @@ def zips_by_product(
             return None
 
         return None
+
+def query_files(
+    dpid,
+    site="all",
+    startdate=None,
+    enddate=None,
+    package="basic",
+    release="current",
+    timeindex="all",
+    tabl="all",
+    include_provisional=False,
+    token=None,
+):
+    """
+    Use the query endpoint to get a list of data package files from NEON.
+
+    Parameters
+    --------
+    dpid: Data product identifier in the form DP#.#####.###
+    site: Either the string 'all', or one or more 4-letter NEON site codes. Defaults to 'all'.
+    startdate: Earliest date of data to download, in the form YYYY-MM
+    enddate: Latest date of data to download, in the form YYYY-MM
+    package: Download package to access, either basic or expanded
+    release: Data release to download. Defaults to the most recent release.
+    timeindex: Either the string 'all', or the time index of data to download, in minutes. Only applicable to sensor (IS) data. Defaults to 'all'.
+    tabl: Either the string 'all', or the name of a single data table to download. Defaults to 'all'.
+    include_provisional: Should Provisional data be returned in the download? Defaults to False.
+    token: User specific API token (generated within neon.datascience user accounts). If omitted, download uses the public rate limit.
+
+    Return
+    --------
+    A list of paths to NEON data package files.
+
+    Created on 10 Jul 2024
+
+    @author: Claire Lunch
+    """
+
+    fls = zips_by_product(
+        dpid=dpid, 
+        site=site, 
+        startdate=startdate, 
+        enddate=enddate, 
+        package=package, 
+        release=release, 
+        timeindex=timeindex,
+        tabl=tabl,
+        cloud_mode=True,
+        progress=False,
+        savepath=None,
+        include_provisional=include_provisional,
+        token=token)
+
+    return fls[0]

@@ -1735,6 +1735,7 @@ def load_by_product(
             tabl=tabl,
             check_size=check_size,
             include_provisional=include_provisional,
+            cloud_mode=False,
             progress=progress,
             token=token,
             savepath=savepath,

@@ -644,25 +644,26 @@ def stack_frame_files(framefiles, dpid, seqtyp=None, cloud_mode=False):
             )
             try:
                 fdat = duckdb.read_csv(framefiles,
-                                      union_by_name=True,
-                                      filename=True)
+                                       union_by_name=True,
+                                       filename=True)
             except Exception:
                 logging.info(
                 "Inferring data types failed for per-sample table. All variable types will be set to string."
                 )
-                fdat = duckdb.read_csv(framefiles, 
-                                      all_varchar=True,
-                                      filename=True)
-            except Exception:
-                logging.info(
-                    f"Failed to stack per-sample table. Check input data and variables file."
-                    )
-                return None
+                try:
+                    fdat = duckdb.read_csv(framefiles, 
+                                           all_varchar=True,
+                                           filename=True)
+                except Exception:
+                    logging.info(
+                        "Failed to stack per-sample table. Check input data and variables file."
+                        )
+                    return None
         try:
             fpdat = fdat.df()
         except Exception:
-            logging.info("Per-sample table stacking failed.")
-            pass
+            logging.info("Failed to stack per-sample table. Check input data and variables file.")
+            return None
 
     else:
         fdat = dataset.dataset(source=framefiles, format="csv", schema=fschema)

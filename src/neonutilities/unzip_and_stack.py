@@ -609,40 +609,56 @@ def stack_frame_files(framefiles, dpid, seqtyp=None, cloud_mode=False):
     """
 
     # no variables files for these, use custom files in package resources
-    frame_file_file = (
-        importlib_resources.files(__resources__) / "frame_file_variables.csv"
-    )
-    frame_file_variables = pd.read_csv(frame_file_file, index_col=None)
-    # v = pd.concat([v, frame_file_variables], ignore_index=True)
+    # first access from github, if that fails use the file internal to the package
+    try:
+        frame_file_variables = duckdb.read_csv("https://raw.githubusercontent.com/NEONScience/NEON-utilities-python/refs/heads/main/src/neonutilities/__resources__/frame_file_variables.csv").df()
+    except Exception:
+        logging.info("Variables file could not be read from internet, cached variables file used. If errors are encountered, ensure internet access is available and try again.")
+        frame_file_file = (
+            importlib_resources.files(__resources__) / "frame_file_variables.csv"
+            )
+        frame_file_variables = pd.read_csv(frame_file_file, index_col=None)
 
-    fdict = {
-        "DP1.30012.001": "FSP",
-        "DP1.10081.001": "MCC",
-        "DP1.20086.001": "MCC",
-        "DP1.20141.001": "MCC",
-        "DP1.20190.001": "REA",
-        "DP1.20193.001": "REA",
-        "DP1.10081.002": "MCT",
-        "DP1.20086.002": "MCT",
-        "DP1.20141.002": "MCT",
-        "DP4.00132.001": "BAT",
-    }
+    try:
+        frame_file_codes = duckdb.read_csv("https://raw.githubusercontent.com/NEONScience/NEON-utilities-python/refs/heads/main/src/neonutilities/__resources__/frame_file_codes.csv").df()
+    except Exception:
+        logging.info("Data product codes could not be read from internet, cached file used. If errors are encountered, ensure internet access is available and try again.")
+        frame_codes_file = (
+            importlib_resources.files(__resources__) / "frame_file_codes.csv"
+            )
+        frame_file_codes = pd.read_csv(frame_codes_file, index_col=None)
 
     fvars = pa.Table.from_pandas(frame_file_variables)
-    ftab = fvars.filter(pa.compute.field("table") == fdict[dpid])
+    ftab = fvars.filter(pa.compute.field("table") == frame_file_codes.code["dpID" == dpid])
 
     fpkgvar = ftab.to_pandas()
-    fschema = get_variables(fpkgvar)
+    fschema = get_variables_duck(fpkgvar)
 
     if cloud_mode:
-        gcs = fs.GcsFileSystem(anonymous=True)
-        framebuckets = [
-            re.sub(pattern="https://storage.neonscience.org/", repl="", string=b)
-            for b in framefiles
-        ]
-        fdat = dataset.dataset(
-            source=framebuckets, filesystem=gcs, format="csv", schema=fschema
-        )
+        duckdb.sql("SET TimeZone = 'UTC'")
+        try:
+            fdat = duckdb.sql(f"SELECT * FROM read_csv({framefiles}, columns={fschema[0]}, header=true, filename=true, timestampformat={fschema[1]})")
+        except Exception:
+            logging.info(
+                "Stacking failed using variables file to set schema for per-sample table. Data types will be inferred if possible."
+            )
+            try:
+                fdat = duckdb.read_csv(framefiles,
+                                      union_by_name=True,
+                                      filename=True)
+            except Exception:
+                logging.info(
+                "Inferring data types failed for per-sample table. All variable types will be set to string."
+                )
+                fdat = duckdb.read_csv(framefiles, 
+                                      all_varchar=True,
+                                      filename=True)
+            except Exception:
+                logging.info(
+                    f"Failed to stack per-sample table. Check input data and variables file."
+                    )
+                return None
+
     else:
         fdat = dataset.dataset(source=framefiles, format="csv", schema=fschema)
 

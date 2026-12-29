@@ -85,3 +85,55 @@
 "BAT","bottomType2Membership","Interpolated membership value for the second bottom type cluster if applicable","real",NA,"expanded","asIs"
 "BAT","bottomType3Membership","Interpolated membership value for the third bottom type cluster if applicable","real",NA,"expanded","asIs"
 "BAT","bottomType4Membership","Interpolated membership value for the fourth bottom type cluster if applicable","real",NA,"expanded","asIs"
+INV,dnaSampleID,Identifier for DNA sample,string,"",expanded,asIs
+INV,dnaSampleCode,Barcode of a DNA sample,string,"",expanded,asIs
+INV,replicateNumber,The number for the sample replicate,integer,"",expanded,asIs
+INV,targetSubfragment,Name of subfragment of a gene or locus,string,"",expanded,asIs
+INV,sequencerRunID,Identifier for the sequencing run,string,"",expanded,asIs
+INV,sequenceName,Name associated with the sequence,string,"",expanded,asIs
+INV,taxonSequence,Sequence associated with the taxon,string,"",expanded,asIs
+INV,domain,The scientific name of the domain in which the taxon is classified,string,"",expanded,asIs
+INV,kingdom,The scientific name of the kingdom in which the taxon is classified,string,"",expanded,asIs
+INV,phylum,The scientific name of the phylum or division in which the taxon is classified,string,"",expanded,asIs
+INV,class,The scientific name of the class in which the taxon is classified,string,"",expanded,asIs
+INV,order,The scientific name of the order in which the taxon is classified,string,"",expanded,asIs
+INV,family,The scientific name of the family in which the taxon is classified,string,"",expanded,asIs
+INV,genus,The scientific name of the genus in which the organism is classified,string,"",expanded,asIs
+INV,specificEpithet,The specific epithet (second part of the species name) of the scientific name applied to the taxon,string,"",expanded,asIs
+INV,scientificName,"Scientific name, associated with the taxonID. This is the name of the lowest level taxonomic rank that can be determined",string,"",expanded,asIs
+INV,otherScientificName,"Other scientific name, not included in the NEON constrained taxon tables. This is the name of the lowest level taxonomic rank that can be determined",string,"",expanded,asIs
+INV,accession,A unique identifier assigned to a record in a database to allow for its retrieval and tracking over time,string,"",expanded,asIs
+INV,kingdomConfidence,The confidence level of the kingdom assignment,real,proportion,expanded,asIs
+INV,phylumConfidence,The confidence level of the phylum assignment,real,proportion,expanded,asIs
+INV,classConfidence,The confidence level of the class assignment,real,proportion,expanded,asIs
+INV,orderConfidence,The confidence level of the order assignment,real,proportion,expanded,asIs
+INV,familyConfidence,The confidence level of the family assignment,real,proportion,expanded,asIs
+INV,genusConfidence,The confidence level of the genus assignment,real,proportion,expanded,asIs
+INV,speciesConfidence,The confidence level of the species assignment,real,proportion,expanded,asIs
+INV,individualCount,Number of individuals of the same type,integer,"",expanded,integer
+ZOO,dnaSampleID,Identifier for DNA sample,string,"",expanded,asIs
+ZOO,dnaSampleCode,Barcode of a DNA sample,string,"",expanded,asIs
+ZOO,replicateNumber,The number for the sample replicate,integer,"",expanded,asIs
+ZOO,targetSubfragment,Name of subfragment of a gene or locus,string,"",expanded,asIs
+ZOO,sequencerRunID,Identifier for the sequencing run,string,"",expanded,asIs
+ZOO,sequenceName,Name associated with the sequence,string,"",expanded,asIs
+ZOO,taxonSequence,Sequence associated with the taxon,string,"",expanded,asIs
+ZOO,domain,The scientific name of the domain in which the taxon is classified,string,"",expanded,asIs
+ZOO,kingdom,The scientific name of the kingdom in which the taxon is classified,string,"",expanded,asIs
+ZOO,phylum,The scientific name of the phylum or division in which the taxon is classified,string,"",expanded,asIs
+ZOO,class,The scientific name of the class in which the taxon is classified,string,"",expanded,asIs
+ZOO,order,The scientific name of the order in which the taxon is classified,string,"",expanded,asIs
+ZOO,family,The scientific name of the family in which the taxon is classified,string,"",expanded,asIs
+ZOO,genus,The scientific name of the genus in which the organism is classified,string,"",expanded,asIs
+ZOO,specificEpithet,The specific epithet (second part of the species name) of the scientific name applied to the taxon,string,"",expanded,asIs
+ZOO,scientificName,"Scientific name, associated with the taxonID. This is the name of the lowest level taxonomic rank that can be determined",string,"",expanded,asIs
+ZOO,otherScientificName,"Other scientific name, not included in the NEON constrained taxon tables. This is the name of the lowest level taxonomic rank that can be determined",string,"",expanded,asIs
+ZOO,accession,A unique identifier assigned to a record in a database to allow for its retrieval and tracking over time,string,"",expanded,asIs
+ZOO,kingdomConfidence,The confidence level of the kingdom assignment,real,proportion,expanded,asIs
+ZOO,phylumConfidence,The confidence level of the phylum assignment,real,proportion,expanded,asIs
+ZOO,classConfidence,The confidence level of the class assignment,real,proportion,expanded,asIs
+ZOO,orderConfidence,The confidence level of the order assignment,real,proportion,expanded,asIs
+ZOO,familyConfidence,The confidence level of the family assignment,real,proportion,expanded,asIs
+ZOO,genusConfidence,The confidence level of the genus assignment,real,proportion,expanded,asIs
+ZOO,speciesConfidence,The confidence level of the species assignment,real,proportion,expanded,asIs
+ZOO,individualCount,Number of individuals of the same type,integer,"",expanded,integer

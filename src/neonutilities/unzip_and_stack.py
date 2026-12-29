@@ -658,26 +658,26 @@ def stack_frame_files(framefiles, dpid, seqtyp=None, cloud_mode=False):
                     f"Failed to stack per-sample table. Check input data and variables file."
                     )
                 return None
+        try:
+            fpdat = fdat.df()
+        except Exception:
+            logging.info("Per-sample table stacking failed.")
+            pass
 
     else:
         fdat = dataset.dataset(source=framefiles, format="csv", schema=fschema)
 
-    try:
-        fdattab = fdat.to_table()
-    except Exception:
-        stringschema = unknown_string_schema(fdat.head(num_rows=0).column_names)
-        if cloud_mode:
-            fdat = dataset.dataset(
-                source=framebuckets, filesystem=gcs, format="csv", schema=stringschema
-            )
-        else:
+        try:
+            fdattab = fdat.to_table()
+        except Exception:
+            stringschema = unknown_string_schema(fdat.head(num_rows=0).column_names)
             fdat = dataset.dataset(source=framefiles, format="csv", schema=stringschema)
-        fdattab = fdat.to_table()
-        logging.info(
-            "Large file schema did not match expectations; all variable types set to string."
-        )
+            fdattab = fdat.to_table()
+            logging.info(
+                "Large file schema did not match expectations; all variable types set to string."
+            )
 
-    fpdat = fdattab.to_pandas()
+        fpdat = fdattab.to_pandas()
 
     nm = "per_sample"
 

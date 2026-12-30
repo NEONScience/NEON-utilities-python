@@ -894,7 +894,18 @@ def stack_files_duck(dpid,
     if datasetq:
         return dat
     else:
-        pdat = dat.df()
+        try:
+            pdat = dat.df()
+        except Exception:
+            logging.info(f"Failed to stack table {j}. One more attempt will be made with inferred data types.")
+            try:
+                dat = duckdb.read_csv(tablepaths,
+                                  union_by_name=True,
+                                  filename=True)
+                pdat = dat.df()
+            except Exception:
+                logging.info(f"Failed to stack table {j}. Check input data and variables file.")
+                return None
 
     if stringset:
         try:

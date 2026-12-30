@@ -629,13 +629,14 @@ def stack_frame_files(framefiles, dpid, seqtyp=None, cloud_mode=False):
         frame_file_codes = pd.read_csv(frame_codes_file, index_col=None)
 
     fvars = pa.Table.from_pandas(frame_file_variables)
-    ftab = fvars.filter(pa.compute.field("table") == frame_file_codes.code["dpID" == dpid])
+    ftab = fvars.filter(pa.compute.field("table") == frame_file_codes.loc[frame_file_codes["dpID"] == dpid, "code"].values[0])
 
     fpkgvar = ftab.to_pandas()
-    fschema = get_variables_duck(fpkgvar)
+    fschema = get_variables(fpkgvar)
 
     if cloud_mode:
         duckdb.sql("SET TimeZone = 'UTC'")
+        fschema = get_variables_duck(fpkgvar)
         try:
             fdat = duckdb.sql(f"SELECT * FROM read_csv({framefiles}, columns={fschema[0]}, header=true, filename=true, timestampformat={fschema[1]})")
         except Exception:
